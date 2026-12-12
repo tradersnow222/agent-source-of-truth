@@ -2,7 +2,7 @@
 
 Append-only event log, single-writer fact CLI, deterministic renderer, and fail-closed report verifier for multi-agent teams.
 
-Zero dependencies: Python 3.9+ standard library only.
+Zero dependencies: Python 3.10+ standard library only.
 
 ## The problem
 
@@ -135,7 +135,7 @@ Give each agent its own `--actor` name; the first agent to write a key owns it, 
 
 ## Design choices
 
-- **Zero dependencies.** Stdlib only, so it runs on any box with Python 3.9+ and nothing to install or audit.
+- **Zero dependencies.** Stdlib only, so it runs on any box with Python 3.10+ and nothing to install or audit.
 - **Append-only.** History is never rewritten; the current value is the latest event per key.
 - **Single writer per key.** Ownership conflicts fail loudly instead of racing.
 - **Small surface.** `facts.md` stays under 40 rows so it fits in an agent's context.
