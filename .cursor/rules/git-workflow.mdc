@@ -1,0 +1,13 @@
+---
+description: Git workflow for every change in this repo
+alwaysApply: true
+---
+
+- Every change goes on a new branch and lands through a pull request.
+- Never commit or push to `main`. Never force-push. Never merge your own PR.
+- No co-author trailers in commits or PR bodies.
+- Keep it stdlib-only Python 3. Do not add dependencies.
+- Run the full suite once, on the final commit you hand off:
+  `python3 -m unittest discover -s tests -v`
+- Fold all review notes into one fix push per PR.
+- Example data must stay 100% synthetic: made-up names, no personal, financial, or employer data, no credentials.
