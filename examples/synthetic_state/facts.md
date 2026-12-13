@@ -7,9 +7,9 @@ Current rows: 6 (cap 39)
 
 | key | type | status | event_date | due_date | commit_sha | value | actor |
 |---|---|---|---|---|---|---|---|
-| application.city-grant | application_submitted | submitted | 2026-12-08 | - | - | City small-business grant | apps-agent |
-| application.contoso-cold | application_submitted | submitted | 2026-12-09 | - | - | Contoso partner program (cold) | apps-agent |
-| commit.v1-release | fact_set | merged | 2026-12-11 | - | 3f9c2ab7d1e04c55 | v1 release | code-agent |
 | decision.weekly-sync | decision_set | decided | 2026-12-07 | - | - | move the weekly sync to Tuesdays | ops-agent |
-| outreach.northwind-intro | fact_set | drafted | 2026-12-08 | - | - | Northwind Traders | outreach-agent |
-| payment.print-shop-invoice | payment_draft | drafted | 2026-12-10 | 2026-12-15 | - | invoice 1042 to Sample Print Co | finance-agent |
+| form.permit-renewal | application_submitted | submitted | 2026-12-08 | - | - | city permit renewal | forms-agent |
+| form.vendor-signup | application_submitted | submitted | 2026-12-09 | - | - | vendor signup form | forms-agent |
+| invoice.office-supplies | payment_draft | drafted | 2026-12-10 | 2026-12-15 | - | invoice 1042 to Sample Supply Co | billing-agent |
+| message.customer-update | fact_set | drafted | 2026-12-08 | - | - | customer update email | comms-agent |
+| release.v1 | fact_set | merged | 2026-12-11 | - | 3f9c2ab7d1e04c55 | v1 release | release-agent |

@@ -1,4 +1,4 @@
-"""Tests for lucy. Stdlib unittest only."""
+"""Tests for agent-source-of-truth. Stdlib unittest only."""
 import os
 import stat
 import subprocess
@@ -30,16 +30,16 @@ def event(**over):
 
 def seed(store):
     """Anonymized state behind the five real failure patterns."""
-    store.append(key="outreach.northwind-intro", type="fact_set", actor="outreach-agent", status="drafted",
-                 event_date="2026-12-08", target="Northwind Traders", evidence="drafts/northwind-intro.md")
-    store.append(key="application.city-grant", type="application_submitted", actor="apps-agent",
-                 status="submitted", event_date="2026-12-08", target="City grant", evidence="msg-4471")
-    store.append(key="application.contoso-cold", type="application_submitted", actor="apps-agent",
-                 status="submitted", event_date="2026-12-09", target="Contoso partner program (cold)",
-                 evidence="https://example.com/contoso/confirm/8812")
-    store.append(key="payment.print-shop-invoice", type="payment_draft", actor="finance-agent", status="drafted",
+    store.append(key="message.customer-update", type="fact_set", actor="comms-agent", status="drafted",
+                 event_date="2026-12-08", target="customer update email", evidence="drafts/customer-update.md")
+    store.append(key="form.permit-renewal", type="application_submitted", actor="forms-agent",
+                 status="submitted", event_date="2026-12-08", target="city permit renewal", evidence="msg-4471")
+    store.append(key="form.vendor-signup", type="application_submitted", actor="forms-agent",
+                 status="submitted", event_date="2026-12-09", target="vendor signup form",
+                 evidence="https://example.com/vendor/confirm/8812")
+    store.append(key="invoice.office-supplies", type="payment_draft", actor="billing-agent", status="drafted",
                  event_date="2026-12-10", due_date="2026-12-15", value="invoice 1042", evidence="draft-7f3a91")
-    store.append(key="commit.v1-release", type="fact_set", actor="code-agent", status="merged",
+    store.append(key="release.v1", type="fact_set", actor="release-agent", status="merged",
                  event_date="2026-12-11", commit_sha="3f9c2ab7d1e04c55", value="v1 release",
                  evidence="3f9c2ab7d1e04c55")
 
@@ -96,15 +96,15 @@ class StoreTests(TempStateCase):
         seed(self.store)
         events = self.store.events()
         self.assertEqual([e["id"] for e in events], [f"evt-{i:06d}" for i in range(1, 6)])
-        self.store.append(key="outreach.northwind-intro", type="outreach_sent", actor="outreach-agent",
-                          status="sent", event_date="2026-12-11", target="Northwind Traders", evidence="msg-5001")
+        self.store.append(key="message.customer-update", type="outreach_sent", actor="comms-agent",
+                          status="sent", event_date="2026-12-11", target="customer update email", evidence="msg-5001")
         self.assertEqual(self.store.events()[:5], events)
-        self.assertEqual(self.store.current()["outreach.northwind-intro"]["status"], "sent")
+        self.assertEqual(self.store.current()["message.customer-update"]["status"], "sent")
 
     def test_single_writer_per_key(self):
         seed(self.store)
         with self.assertRaises(OwnershipError):
-            self.store.append(key="outreach.northwind-intro", type="fact_set", actor="code-agent",
+            self.store.append(key="message.customer-update", type="fact_set", actor="release-agent",
                               status="drafted", event_date="2026-12-11", value="x", evidence="msg-1")
 
     def test_invalid_event_never_reaches_log(self):
@@ -161,28 +161,28 @@ class VerifyTests(TempStateCase):
         self.assertTrue(any(needle in e for e in errors), errors)
 
     def test_pattern1_false_sent_and_stale_day_count(self):
-        report = "- outreach.northwind-intro sent 8d ago.\n" + self.block
+        report = "- message.customer-update sent 8d ago.\n" + self.block
         self.assertBlocked(report, "status 'sent' disagrees with canonical drafted")
         self.assertBlocked(report, "day count '8d' disagrees with canonical 3d")
 
     def test_pattern1_stale_block_is_blocked(self):
         stale = render(self.store.current(), date(2026, 12, 16)).replace("2026-12-16", "2026-12-11")
-        self.assertBlocked(stale, "canonical row 'outreach.northwind-intro' modified")
+        self.assertBlocked(stale, "canonical row 'message.customer-update' modified")
 
     def test_pattern2_approximate_date(self):
         for text in ("~Dec 8-9", "~2026-12-08", "around Dec 8", "Dec 8-9", "approx 2026-12-08"):
-            self.assertBlocked(f"- application.city-grant submitted {text}.\n" + self.block, "approximate date")
+            self.assertBlocked(f"- form.permit-renewal submitted {text}.\n" + self.block, "approximate date")
 
     def test_pattern3_due_date_substituted_for_draft_date(self):
-        self.assertBlocked("- payment.print-shop-invoice drafted 2026-12-15.\n" + self.block,
-                           "is the due_date of 'payment.print-shop-invoice', not its event_date (2026-12-10)")
+        self.assertBlocked("- invoice.office-supplies drafted 2026-12-15.\n" + self.block,
+                           "is the due_date of 'invoice.office-supplies', not its event_date (2026-12-10)")
 
     def test_pattern4_missed_cold_application_entry(self):
-        report = "\n".join(line for line in self.block.splitlines() if "contoso-cold" not in line)
-        self.assertBlocked(report, "missing canonical entry 'application.contoso-cold'")
+        report = "\n".join(line for line in self.block.splitlines() if "vendor-signup" not in line)
+        self.assertBlocked(report, "missing canonical entry 'form.vendor-signup'")
 
     def test_pattern5_wrong_commit_sha(self):
-        self.assertBlocked("- commit.v1-release merged at 9e1d4b7.\n" + self.block, "commit SHA 9e1d4b7 not recorded")
+        self.assertBlocked("- release.v1 merged at 9e1d4b7.\n" + self.block, "commit SHA 9e1d4b7 not recorded")
 
     def test_missing_block_and_wrong_as_of_fail(self):
         self.assertBlocked("All good this week.", "canonical block missing")
@@ -193,9 +193,9 @@ class VerifyTests(TempStateCase):
 
     def test_prose_consistent_with_block_passes(self):
         prose = ("Status as of 2026-12-11.\n"
-                 "- outreach.northwind-intro is drafted, not sent (2026-12-08, 3d).\n"
-                 "- payment.print-shop-invoice drafted 2026-12-10, due 2026-12-15.\n"
-                 "- commit.v1-release merged at 3f9c2ab.\n")
+                 "- message.customer-update is drafted, not sent (2026-12-08, 3d).\n"
+                 "- invoice.office-supplies drafted 2026-12-10, due 2026-12-15.\n"
+                 "- release.v1 merged at 3f9c2ab.\n")
         self.assertEqual(self.check(prose + self.block), [])
 
 
