@@ -176,7 +176,7 @@ fact: error: evidence must be concrete: quoted user words, a message ID, a file 
 ```text
  agents ──fact set──▶ schema.validate ──▶ store.append ──▶ events.jsonl  (append-only, flock)
                        evidence, plans,     ownership,          │
-                       exact dates          <40-row cap         ├──▶ facts.md  (generated, 0444)
+                       exact dates          <40-row cap         ├──▶ facts.md  (generated; fact init and fact set chmod it 0444)
                                                                  │
  agents ◀─fact render── render.render(as_of) ◀───────────────────┘
           (paste verbatim)
