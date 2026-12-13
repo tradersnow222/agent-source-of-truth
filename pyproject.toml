@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "agent-team-state"
+name = "lucy"
 version = "1.0.0"
 description = "Append-only event log, single-writer fact CLI, deterministic renderer, and fail-closed report verifier for multi-agent teams."
 readme = "README.md"

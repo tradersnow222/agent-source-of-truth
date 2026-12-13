@@ -1,0 +1,2 @@
+[console_scripts]
+fact = agent_team_state.cli:main

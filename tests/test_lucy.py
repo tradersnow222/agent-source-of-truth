@@ -1,4 +1,4 @@
-"""Tests for agent-team-state. Stdlib unittest only."""
+"""Tests for lucy. Stdlib unittest only."""
 import os
 import stat
 import subprocess
