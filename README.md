@@ -242,3 +242,4 @@ The test suite proves `fact verify` fails on anonymized versions of all five mis
 
 ## License
 
+MIT
