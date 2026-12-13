@@ -1,2 +1,2 @@
-"""agent-team-state: append-only event log, fact CLI, renderer, and verifier."""
+"""lucy: append-only event log, fact CLI, renderer, and verifier."""
 __version__ = "1.0.0"
