@@ -7,8 +7,8 @@ Thanks for helping. Contributions of any size are welcome: bug reports, clearer 
 You need Python 3.10 or newer. The project uses only the Python standard library, so there is nothing else to install.
 
 ```bash
-git clone https://github.com/tradersnow222/agent-source-of-truth.git
-cd agent-source-of-truth
+git clone https://github.com/tradersnow222/bot-source-of-truth.git
+cd bot-source-of-truth
 python3 --version
 ```
 

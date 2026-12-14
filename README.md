@@ -1,4 +1,4 @@
-# Agent Source of Truth
+# Bot Source of Truth
 
 One shared source of truth for AI agent teams, plus a check that blocks reports with wrong facts.
 
@@ -21,8 +21,8 @@ Nothing to install beyond Python, and no services to run.
 Python 3.10 or newer, standard library only. The sample team in [examples/synthetic_state](examples/synthetic_state) is made-up data.
 
 ```bash
-git clone https://github.com/tradersnow222/agent-source-of-truth.git
-cd agent-source-of-truth
+git clone https://github.com/tradersnow222/bot-source-of-truth.git
+cd bot-source-of-truth
 ln -s "$PWD/bin/fact" ~/.local/bin/fact     # or: pip install .
 
 fact list --state-dir examples/synthetic_state                      # what is true right now
